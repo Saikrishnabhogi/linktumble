@@ -1,0 +1,587 @@
+
+/* ==========================================================================
+   LinkTumble – App layout & component styles
+   ========================================================================== */
+
+.page {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+/* Home */
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.home .url-shortener {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.home .recent-links {
+  width: 100%;
+}
+
+/* About */
+.about {
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+.about-card {
+  max-width: 560px;
+  padding: 2.5rem 2rem;
+  text-align: left;
+}
+
+.about-card h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+
+.about-card p {
+  color: var(--muted);
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+}
+
+.about-card p:last-child {
+  margin-bottom: 1.5rem;
+}
+
+.about-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.about-header svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.about-tagline {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.about-section-title {
+  font-size: 1.1rem;
+  color: var(--ink);
+  margin: 1.5rem 0 1rem;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.about-feature h4 {
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+}
+
+.about-feature p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.about-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.spec {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.spec-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.spec-value {
+  color: var(--ink);
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Consolas, monospace;
+}
+
+/* ==========================================================================
+   URL Shortener
+   ========================================================================== */
+
+.shortener-body {
+  padding: 2.5rem 2rem;
+}
+
+.hero-title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+
+.hero-subtitle {
+  color: var(--muted);
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.shortener-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.result-card {
+  padding: 1.5rem;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.result-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0;
+}
+
+.result-url {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.result-url a {
+  color: var(--lime);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+  text-decoration: underline;
+  text-decoration-color: rgba(163, 217, 0, 0.35);
+  transition: text-decoration-color var(--transition);
+}
+
+.result-url a:hover {
+  text-decoration-color: var(--lime);
+}
+
+/* ==========================================================================
+   Recent Links
+   ========================================================================== */
+
+.links-list {
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  color: var(--muted);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-title {
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.empty-desc {
+  font-size: 0.95rem;
+  margin: 0;
+  max-width: 420px;
+}
+
+/* Table wrapper */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+/* Table layout */
+.links-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  table-layout: auto;
+}
+
+.links-table th,
+.links-table td {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.links-table th {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border);
+}
+
+.links-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #F2F1EB;
+  vertical-align: middle;
+}
+
+.links-table tr:last-child td {
+  border-bottom: none;
+}
+
+.links-table tr:hover td {
+  background: #FDFBFC;
+}
+
+/* Column widths */
+.links-table th:nth-child(1),
+.links-table td:nth-child(1) {
+  min-width: 240px;
+}
+
+.links-table th:nth-child(2),
+.links-table td:nth-child(2) {
+  min-width: 200px;
+}
+
+.links-table th:nth-child(3),
+.links-table td:nth-child(3) {
+  min-width: 80px;
+}
+
+.links-table th:nth-child(4),
+.links-table td:nth-child(4) {
+  min-width: 170px;
+}
+
+/* Copy column */
+.links-table th:nth-child(5),
+.links-table td:nth-child(5) {
+  min-width: 90px;
+  width: 90px;
+  text-align: center;
+}
+
+/* Actions column */
+.links-table th:nth-child(6),
+.links-table td:nth-child(6) {
+  min-width: 230px;
+  width: 230px;
+}
+
+.cell-copy {
+  text-align: center;
+}
+
+.cell-act {
+  text-align: center;
+  vertical-align: top !important;
+}
+
+.links-table td.cell-act {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+/* Original URL */
+.url-cell {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+
+/* Short URL */
+.short-link {
+  display: block;
+  color: var(--lime);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+  text-decoration: underline;
+  text-decoration-color: rgba(163, 217, 0, 0.35);
+}
+
+.short-link:hover {
+  text-decoration-color: var(--lime);
+}
+
+/* Click count */
+.cell-num {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* Copy button */
+.btn-copy {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   QR code in URL Shortener result card
+   ========================================================================== */
+
+.qr-code-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(23, 23, 23, 0.12);
+}
+
+.qr-code-image {
+  display: block;
+  width: 200px;
+  height: 200px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.qr-code-section .btn {
+  width: auto;
+  min-width: 180px;
+}
+
+/* ==========================================================================
+   QR code in Recent Links
+   ========================================================================== */
+
+/* QR action button */
+.btn-qr {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid #a3d900;
+  border-radius: 8px;
+  background: #a3d900;
+  color: #171717;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-qr:hover {
+  opacity: 0.8;
+}
+
+.btn-qr:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* QR preview */
+.recent-qr-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  max-width: 100%;
+  box-sizing: border-box;
+  gap: 12px;
+  margin: 12px auto 0;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  overflow: visible;
+}
+
+/* QR image */
+.recent-qr-image {
+  display: block;
+  width: 160px;
+  height: 160px;
+  max-width: 100%;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Download button */
+.btn-download-qr {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid #171717;
+  border-radius: 7px;
+  background: #171717;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-download-qr:hover {
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .home {
+    gap: 2rem;
+  }
+
+  .about-card {
+    padding: 1.75rem 1rem;
+  }
+
+  .shortener-body {
+    padding: 1.75rem 1rem;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .links-list {
+    padding: 1.5rem 1rem;
+  }
+
+  .links-table {
+    min-width: 1050px;
+    font-size: 0.9rem;
+  }
+
+  .links-table th,
+  .links-table td {
+    padding: 0.85rem 0.75rem;
+  }
+
+  .result-url {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .result-url a {
+    max-width: 160px;
+  }
+
+  .result-url .btn-copy {
+    flex-shrink: 0;
+  }
+
+  .recent-qr-section {
+    width: 180px;
+    padding: 10px;
+  }
+
+  .recent-qr-image {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* Align Copy and Actions headings with their buttons */
+.links-table th.cell-copy,
+.links-table th.cell-act {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Keep buttons consistently centered */
+.links-table td.cell-copy,
+.links-table td.cell-act {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Consistent button sizing */
+.btn-copy,
+.btn-qr {
+  min-width: 68px;
+  justify-content: center;
+}
+
+/* Custom short code input */
+
+.optional-label {
+  font-size: 12px;
+  font-weight: normal;
+  color: #777;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #777;
+  line-height: 1.5;
+}
+
+.custom-url-preview {
+  display: block;
+  margin-top: 8px;
+  color: #527000;
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
